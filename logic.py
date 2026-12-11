@@ -12,6 +12,7 @@ class Gui(QMainWindow, Ui_MainWindow):
         super().__init__()
         self.setupUi(self)
         self.setFixedSize(400, 400)
+        self.status_label.setText('Enter your eight digit ID number')
         self.submit_button.clicked.connect(self.get_id_vote)
 
     def get_id_vote(self) -> None:
@@ -24,6 +25,9 @@ class Gui(QMainWindow, Ui_MainWindow):
         elif not self.__voter_id.isdigit():
             self.status_label.setStyleSheet('color: red;')
             self.status_label.setText('ID must be only numbers.')
+        elif len(self.__voter_id) != 8:
+            self.status_label.setStyleSheet('color: red;')
+            self.status_label.setText('ID must be eight numbers long')
         elif self.__voter_id in self.__checked_ids:
             self.status_label.setStyleSheet('color: red;')
             self.status_label.setText('This ID has already voted.')
