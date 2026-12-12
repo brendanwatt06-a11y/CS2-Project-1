@@ -40,7 +40,7 @@ class Gui(QMainWindow, Ui_MainWindow):
                         writer.writerow([self.__voter_id, self.__vote])
                     self.__jane_count = self.get_vote_count()[0]
                     self.status_label.setStyleSheet('color: blue;')
-                    self.status_label.setText(f'Vote submitted\nTotal Votes for Jane:{self.__jane_count}')
+                    self.status_label.setText(f'Vote submitted\nTotal Votes for Jane: {self.__jane_count}')
                 elif self.john_radio.isChecked():
                     self.__vote = 'john'
                     with open(self.file_name, 'a', newline='') as file:
