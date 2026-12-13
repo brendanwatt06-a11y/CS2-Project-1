@@ -4,6 +4,7 @@ from PyQt6.QtCore import QTimer
 from gui import Ui_MainWindow
 
 
+
 class Gui(QMainWindow, Ui_MainWindow):
 
     file_name = 'voted_list.csv'
@@ -39,15 +40,18 @@ class Gui(QMainWindow, Ui_MainWindow):
                     with open(self.file_name, 'a', newline='') as file:
                         writer = csv.writer(file)
                         writer.writerow([self.__voter_id, self.__vote])
+                        self.submit_button.setEnabled(False)
                     self.__jane_count = self.get_vote_count()[0]
                     self.status_label.setStyleSheet('color: blue;')
                     self.status_label.setText(f'Vote submitted\nTotal Votes for Jane: {self.__jane_count}')
                     QTimer.singleShot(3000, self.clear)
+
                 elif self.john_radio.isChecked():
                     self.__vote = 'john'
                     with open(self.file_name, 'a', newline='') as file:
                         writer = csv.writer(file)
                         writer.writerow([self.__voter_id, self.__vote])
+                        self.submit_button.setEnabled(False)
                     self.__john_count = self.get_vote_count()[1]
                     self.status_label.setStyleSheet('color: blue;')
                     self.status_label.setText(f'Vote submitted\nTotal Votes for John: {self.__john_count}')
@@ -85,7 +89,7 @@ class Gui(QMainWindow, Ui_MainWindow):
         return self.__jane_count, self.__john_count
 
     def clear(self) -> None:
-        '''Clear the input fields and sets the status label to default message'''
+        '''Clear the input fields and sets the status label to default message.'''
         self.ID_input.clear()
         self.jane_radio.setAutoExclusive(False)
         self.john_radio.setAutoExclusive(False)
@@ -95,3 +99,5 @@ class Gui(QMainWindow, Ui_MainWindow):
         self.john_radio.setAutoExclusive(True)
         self.status_label.setStyleSheet('color: black;')
         self.status_label.setText('Enter your eight digit ID number')
+        self.submit_button.setEnabled(True)
+        
