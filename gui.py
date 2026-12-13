@@ -10,7 +10,8 @@ from PyQt6 import QtCore, QtGui, QtWidgets
 
 
 class Ui_MainWindow(object):
-    def setupUi(self, MainWindow):
+    def setupUi(self, MainWindow) -> None:
+        '''Set upn the UI for the voting application main window.'''
         MainWindow.setObjectName("MainWindow")
         MainWindow.resize(400, 400)
         sizePolicy = QtWidgets.QSizePolicy(QtWidgets.QSizePolicy.Policy.Fixed, QtWidgets.QSizePolicy.Policy.Fixed)
@@ -74,7 +75,7 @@ class Ui_MainWindow(object):
         self.submit_button.setFont(font)
         self.submit_button.setObjectName("submit_button")
         self.status_label = QtWidgets.QLabel(parent=self.centralwidget)
-        self.status_label.setGeometry(QtCore.QRect(60, 290, 271, 40))
+        self.status_label.setGeometry(QtCore.QRect(80, 290, 260, 40))
         font = QtGui.QFont()
         font.setPointSize(12)
         self.status_label.setFont(font)
@@ -102,7 +103,8 @@ class Ui_MainWindow(object):
         self.retranslateUi(MainWindow)
         QtCore.QMetaObject.connectSlotsByName(MainWindow)
 
-    def retranslateUi(self, MainWindow):
+    def retranslateUi(self, MainWindow) -> None:
+        '''Set text for the UI elements with text.'''
         _translate = QtCore.QCoreApplication.translate
         MainWindow.setWindowTitle(_translate("MainWindow", "VOTING APPLICATION"))
         self.title_label.setText(_translate("MainWindow", "VOTING APPLICATION"))
@@ -111,5 +113,5 @@ class Ui_MainWindow(object):
         self.jane_radio.setText(_translate("MainWindow", "Jane"))
         self.john_radio.setText(_translate("MainWindow", "John"))
         self.submit_button.setText(_translate("MainWindow", "SUBMIT VOTE"))
-        self.status_label.setText(_translate("MainWindow", "TextLabel"))
+        self.status_label.setText(_translate("MainWindow", ""))
         self.required_label.setText(_translate("MainWindow", "●"))
