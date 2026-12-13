@@ -1,5 +1,6 @@
 import csv
 from PyQt6.QtWidgets import QMainWindow
+from PyQt6.QtCore import QTimer
 from gui import Ui_MainWindow
 
 
@@ -41,6 +42,7 @@ class Gui(QMainWindow, Ui_MainWindow):
                     self.__jane_count = self.get_vote_count()[0]
                     self.status_label.setStyleSheet('color: blue;')
                     self.status_label.setText(f'Vote submitted\nTotal Votes for Jane: {self.__jane_count}')
+                    QTimer.singleShot(3000, self.clear)
                 elif self.john_radio.isChecked():
                     self.__vote = 'john'
                     with open(self.file_name, 'a', newline='') as file:
@@ -49,6 +51,7 @@ class Gui(QMainWindow, Ui_MainWindow):
                     self.__john_count = self.get_vote_count()[1]
                     self.status_label.setStyleSheet('color: blue;')
                     self.status_label.setText(f'Vote submitted\nTotal Votes for John: {self.__john_count}')
+                    QTimer.singleShot(3000, self.clear)
                 else:
                     self.status_label.setStyleSheet('color: red;')
                     self.status_label.setText('Please select a candidate.')
@@ -80,3 +83,15 @@ class Gui(QMainWindow, Ui_MainWindow):
                 elif row[1] == 'john':
                     self.__john_count += 1
         return self.__jane_count, self.__john_count
+
+    def clear(self) -> None:
+        '''Clear the input fields and sets the status label to default message'''
+        self.ID_input.clear()
+        self.jane_radio.setAutoExclusive(False)
+        self.john_radio.setAutoExclusive(False)
+        self.jane_radio.setChecked(False)
+        self.john_radio.setChecked(False)
+        self.jane_radio.setAutoExclusive(True)
+        self.john_radio.setAutoExclusive(True)
+        self.status_label.setStyleSheet('color: black;')
+        self.status_label.setText('Enter your eight digit ID number')
