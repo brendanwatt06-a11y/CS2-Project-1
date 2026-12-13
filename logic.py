@@ -55,9 +55,9 @@ class Gui(QMainWindow, Ui_MainWindow):
                 else:
                     self.status_label.setStyleSheet('color: red;')
                     self.status_label.setText('Please select a candidate.')
-            except Exception as e:
+            except FileNotFoundError as FNFE:
                 self.status_label.setStyleSheet('color: red;')
-                self.status_label.setText('Error: Please Reload Program.')
+                self.status_label.setText('File Not Found')
 
     def get_voted_ids(self) -> list:
         '''Read the CSV file and return a list of IDs that have voted already.'''
